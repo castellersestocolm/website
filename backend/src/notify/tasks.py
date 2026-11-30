@@ -27,7 +27,7 @@ from notify.enums import EmailStatus, EmailType
 from notify.models import Email
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_user_email(
     email_type: EmailType,
     module: Module,
@@ -69,7 +69,7 @@ def send_user_email(
 
 
 # TODO: Include cases for partial payment with status on each line
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_order_email(
     order_id: UUID,
     email_type: EmailType,
@@ -111,7 +111,7 @@ def send_order_email(
 
 
 # TODO: Include cases for partial payment with status on each line
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_payment_email(
     payment_id: UUID,
     email_type: EmailType,
@@ -153,7 +153,7 @@ def send_payment_email(
 
 
 # TODO: Include cases for partial payment with status on each line
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_payment_request_email(
     payment_request_id: UUID,
     email_type: EmailType,
@@ -195,7 +195,7 @@ def send_payment_request_email(
 
 
 # TODO: Sponsorship donate finish
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_entity_tier_email(
     entity_tier_id: UUID,
     email_type: EmailType,
@@ -237,7 +237,7 @@ def send_entity_tier_email(
 
 
 # TODO: Check here if registrations ever allow no-users (like entities)
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_registration_email(
     registration_ids: list[UUID],
     email_type: EmailType,
@@ -283,7 +283,7 @@ def send_registration_email(
 
 
 # TODO: Check here if registrations ever allow no-users (like entities)
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_program_course_registration_email(
     registration_ids: list[UUID],
     email_type: EmailType,
@@ -328,7 +328,7 @@ def send_program_course_registration_email(
     return email_objs
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_event_reminder_email(
     email_template_id: UUID,
     email_type: EmailType,
@@ -376,7 +376,7 @@ def send_event_reminder_email(
     return email_obj
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_generic_email(
     email_id: UUID,
 ) -> Email:
@@ -401,7 +401,7 @@ def send_generic_email(
 
 
 # TODO: Send also an email to the person that filled in the contact form
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_contact_message_email(
     contact_message_id: UUID,
 ) -> Email:
@@ -432,28 +432,28 @@ def send_contact_message_email(
     return email_obj
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_order_message_slack(
     order_id: UUID,
 ) -> None:
     send_order_message(order_id=order_id)
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_contact_message_slack(
     contact_message_id: UUID,
 ) -> None:
     send_contact_message(contact_message_id=contact_message_id)
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_registration_message_slack(
     registration_id: UUID,
 ) -> None:
     send_registration_message(registration_id=registration_id)
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_user_message_slack(
     user_id: UUID,
     module: Module,
@@ -461,7 +461,7 @@ def send_user_message_slack(
     send_user_message(user_id=user_id, module=module)
 
 
-@shared_task
+@shared_task(rate_limit="1/s")
 def send_donation_message_slack(
     entity_tier_id: UUID,
 ) -> None:

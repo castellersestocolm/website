@@ -29,7 +29,7 @@ def get_entities_by_newsletter(newsletter_id: UUID) -> list[Entity]:
         .prefetch_related(
             Prefetch(
                 "consents",
-                EntityConsent.objects.filter_is_active(),
+                EntityConsent.objects.filter_is_active().distinct("entity"),
                 to_attr="all_consents",
             )
         )
