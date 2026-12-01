@@ -41,6 +41,7 @@ from notify.consts import SETTINGS_BY_MODULE
 from order.models import Order, OrderProduct
 from payment.consts import PAYMENT_METHOD_FIELD_LABELS, PAYMENT_METHOD_FIELDS
 from payment.models import EntityPaymentMethod
+from sponsorship.models import EntityTierReward
 from user.models import User
 
 
@@ -474,6 +475,19 @@ def current_language_to_apple_wallet_file() -> str:
 @register.filter
 def member_signature_base_64(member_obj: Member) -> str:
     img = Image.open(member_obj.signature)
+
+    img_file = BytesIO()
+    img.save(img_file, format="PNG")
+
+    img_bytes = img_file.getvalue()
+    img_b64 = base64.b64encode(img_bytes).decode("utf-8")
+
+    return f"data:image/png;base64,{img_b64}"
+
+
+@register.filter
+def entity_tier_reward_preview_base_64(entity_tier_reward_obj: EntityTierReward) -> str:
+    img = Image.open(entity_tier_reward_obj.preview)
 
     img_file = BytesIO()
     img.save(img_file, format="PNG")

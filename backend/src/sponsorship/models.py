@@ -1,18 +1,26 @@
+import os
 import re
 import unicodedata
+from io import BytesIO
 
+import fitz
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
+from django.core.files.images import ImageFile
+from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.db.models import JSONField
 from django.utils import translation
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 from djmoney.models.fields import MoneyField
+from versatileimagefield.fields import VersatileImageField
 
 from comunicat.consts import LOCALE_BY_MODULE
 from comunicat.db.mixins import StandardModel, Timestamps
 from comunicat.enums import Module
+from comunicat.storage import signed_storage
 from comunicat.utils.models import language_field_default
 from sponsorship.enums import (
     EntityTierStatus,
@@ -257,6 +265,19 @@ class EntityTier(StandardModel, Timestamps):
         return f"{str(self.entity)} - {self.tier}"
 
 
+def get_reward_file_name(instance, filename):
+    return os.path.join(
+        "sponsorship/entitytierreward/file/", f"{instance.id}.{filename.split('.')[-1]}"
+    )
+
+
+def get_reward_preview_name(instance, filename):
+    return os.path.join(
+        "sponsorship/entitytierreward/preview/",
+        f"{instance.id}.{filename.split('.')[-1]}",
+    )
+
+
 class EntityTierReward(StandardModel, Timestamps):
     entity_tier = models.ForeignKey(
         EntityTier, related_name="rewards", on_delete=models.CASCADE
@@ -266,4 +287,39 @@ class EntityTierReward(StandardModel, Timestamps):
         Reward, related_name="entity_tier_rewards", on_delete=models.PROTECT
     )
 
+    file = models.FileField(
+        null=True,
+        blank=True,
+        upload_to=get_reward_file_name,
+        storage=signed_storage,
+        validators=[FileExtensionValidator(["pdf"])],
+    )
+
+    preview = VersatileImageField(
+        null=True,
+        blank=True,
+        upload_to=get_reward_preview_name,
+        storage=signed_storage,
+        verbose_name=_("preview"),
+    )
+
     objects = EntityTierRewardQuerySet.as_manager()
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+        import sponsorship.api.entity_tier_reward
+
+        # TODO: Only do this if the file has changed
+        if self.reward.type == RewardType.DIPLOMA:
+            diploma_pdf = sponsorship.api.entity_tier_reward.get_diploma_pdf(
+                entity_tier_id=self.entity_tier_id
+            )
+            self.file = ContentFile(diploma_pdf, name=f"{self.id}.pdf")
+
+            file = fitz.Document(stream=diploma_pdf)
+            file_page = file.load_page(0)
+            preview = file_page.get_pixmap(dpi=150).tobytes(output="png")
+            self.preview = ImageFile(BytesIO(preview), name=f"{self.id}.png")
+
+        super().save(*args, **kwargs)

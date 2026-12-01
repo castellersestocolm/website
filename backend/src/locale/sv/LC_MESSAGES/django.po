@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:32+0100\n"
+"POT-Creation-Date: 2026-12-01 19:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,8 +21,8 @@ msgstr ""
 #: activity/admin.py:56 activity/admin.py:150 data/admin.py:38 data/admin.py:69
 #: data/admin.py:93 legal/admin.py:30 legal/admin.py:75 legal/admin.py:99
 #: notify/admin.py:278 order/admin.py:659 payment/admin.py:682
-#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:67
-#: sponsorship/admin.py:102 sponsorship/admin.py:137
+#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:62
+#: sponsorship/admin.py:97 sponsorship/admin.py:132
 msgid "name"
 msgstr "namn"
 
@@ -433,7 +433,7 @@ msgstr "Här kommer en sammanfattning av evenemangsuppgifter."
 
 #: comunicat/templates/email/org/event/register.html:9
 #: comunicat/templates/email/towers/event/register.html:9
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:259
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:270
 msgid "Date"
 msgstr "Datum"
 
@@ -710,6 +710,8 @@ msgid ""
 "Your donation has been received! We want to thank you for your help again "
 "and give you our warmest regards all the way from Stockholm, Sweden."
 msgstr ""
+"Din gåva har tagits emot! Vi vill tacka dig igen för din hjälp och skicka våra "
+"varmaste hälsningar hela vägen från Stockholm, Sverige."
 
 #: comunicat/templates/email/org/user/imported.html:5
 msgid ""
@@ -894,6 +896,18 @@ msgstr ""
 "På din profil hittar du instruktioner om hur du kan förnya ditt medlemskap "
 "samt betalningsinformationen."
 
+#: comunicat/templates/email/towers/sponsorship/paid.html:8
+msgid ""
+"As a thank you, we also want to send you the following diploma for your "
+"contribution. You can also find the file as an attachment."
+msgstr ""
+"För att tacka dig vill vi också skicka följande diplom till dig. Du hittar "
+"filen som en bilaga."
+
+#: comunicat/templates/email/towers/sponsorship/paid.html:9
+msgid "Diploma"
+msgstr "Diplom"
+
 #: comunicat/templates/email/towers/user/imported.html:5
 msgid ""
 "We are very excited to introduce to you our new website, a new way of "
@@ -1007,7 +1021,7 @@ msgstr "Ja"
 
 #: comunicat/templates/pdf/org/registration.html:83
 #: comunicat/templates/pdf/towers/registration.html:83 event/api/export.py:54
-#: membership/api/export.py:54 payment/consts.py:48
+#: membership/api/export.py:54 payment/consts.py:49
 msgid "Phone"
 msgstr "Telefon"
 
@@ -1015,19 +1029,21 @@ msgstr "Telefon"
 msgid "Quantity"
 msgstr "Antal"
 
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:267
-msgid ""
-"In recognition of their contribution to growing and keeping Catalan culture"
-msgstr ""
-"Som ett erkännande av deras insats för att utveckla och behålla katalanska kulturen"
-
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:270
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:283
 msgid ""
 "and human towers alive in Stockholm and Sweden through Castellers d'Estocolm."
 msgstr ""
-"och mänskliga tornen levande i Stockholm och Sverige genom Castellers d'Estocolm."
+"och mänskliga tornen levande i Stockholm och Sverige genom Castellers "
+"d'Estocolm."
 
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:1034
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:294
+msgid ""
+"In recognition of their contribution to growing and keeping Catalan culture"
+msgstr ""
+"Som ett erkännande av deras insats för att utveckla och behålla katalanska "
+"kulturen"
+
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:1060
 msgid "This diploma has been awarded to"
 msgstr "Detta diplom har tilldelats"
 
@@ -1221,7 +1237,7 @@ msgstr "Medlemmar"
 
 #: membership/api/export.py:56 payment/api/__init__.py:184
 #: payment/api/provider/se_swish.py:49 payment/managers.py:178
-#: payment/managers.py:505
+#: payment/managers.py:514
 msgid "Membership"
 msgstr "Medlemskap"
 
@@ -1237,7 +1253,7 @@ msgstr "Till datum"
 msgid "Send email"
 msgstr "Skicka e-post"
 
-#: notify/admin.py:146 notify/admin.py:207
+#: notify/admin.py:146 notify/admin.py:207 sponsorship/models.py:302
 msgid "preview"
 msgstr ""
 
@@ -1261,11 +1277,11 @@ msgstr "Visa närvaro"
 msgid "View user"
 msgstr ""
 
-#: notify/api/template.py:260
+#: notify/api/template.py:263
 msgid "Sign-up for the upcoming performances"
 msgstr "Registrera dig till kommande uppvisningar"
 
-#: notify/api/template.py:434
+#: notify/api/template.py:437
 msgid "receipt"
 msgstr "kvitto"
 
@@ -1351,10 +1367,8 @@ msgid "Your payment has been processed"
 msgstr "Din betalning har behandlats"
 
 #: notify/consts.py:110 notify/consts.py:202
-#, fuzzy
-#| msgid "Thank you for your order"
 msgid "Thank you for your donation"
-msgstr "Tack för din beställning"
+msgstr "Tack för din gåva"
 
 #: notify/consts.py:132
 msgid "Welcome to Castellers d'Estocolm"
@@ -1427,7 +1441,7 @@ msgstr "leverans"
 msgid "payment"
 msgstr "betalning"
 
-#: order/api/__init__.py:431
+#: order/api/__init__.py:446
 msgid "The amount of some products exceed the available stock."
 msgstr ""
 
@@ -1506,7 +1520,7 @@ msgid "file"
 msgstr "fil"
 
 #: payment/api/__init__.py:195 payment/api/provider/se_swish.py:64
-#: payment/managers.py:229
+#: payment/managers.py:238
 msgid "Payment"
 msgstr "Betalning"
 
@@ -1517,7 +1531,7 @@ msgid "Payment fee"
 msgstr "Betalning"
 
 #: payment/api/__init__.py:205 payment/api/provider/se_swish.py:67
-#: payment/managers.py:223
+#: payment/managers.py:232
 msgid "Order"
 msgstr "Beställning"
 
@@ -1527,7 +1541,7 @@ msgstr "Beställning"
 msgid "Order fee"
 msgstr "Beställning"
 
-#: payment/api/__init__.py:350 payment/managers.py:433
+#: payment/api/__init__.py:350 payment/managers.py:442
 msgid "Delivery"
 msgstr "Leverans"
 
@@ -1539,19 +1553,19 @@ msgstr "Betalningar"
 msgid "Receipts"
 msgstr "Kvitton"
 
-#: payment/consts.py:44
+#: payment/consts.py:45
 msgid "IBAN"
 msgstr "IBAN"
 
-#: payment/consts.py:45
+#: payment/consts.py:46
 msgid "Bank"
 msgstr "Bank"
 
-#: payment/consts.py:46
+#: payment/consts.py:47
 msgid "Account number"
 msgstr "Kontonummer"
 
-#: payment/consts.py:47
+#: payment/consts.py:48
 msgid "Clearing number"
 msgstr "Clearingnummer"
 
@@ -1563,15 +1577,19 @@ msgstr "Medlemskapsuppdatering"
 msgid "Payment request"
 msgstr "Betalningsbegäran"
 
-#: payment/managers.py:555
+#: payment/managers.py:224
+msgid "Donation"
+msgstr "Gåva"
+
+#: payment/managers.py:564
 msgid "Unspecified"
 msgstr "Ospecificerad"
 
-#: payment/managers.py:587
+#: payment/managers.py:596
 msgid "(and more)"
 msgstr "(och mer)"
 
-#: payment/managers.py:590
+#: payment/managers.py:599
 msgid "Expense"
 msgstr "Bekostnad"
 
@@ -1645,15 +1663,15 @@ msgstr ""
 msgid "product accounts"
 msgstr ""
 
-#: sponsorship/models.py:75
+#: sponsorship/models.py:84
 msgid "The event is mandatory for type EVENT."
 msgstr ""
 
-#: sponsorship/models.py:204
+#: sponsorship/models.py:213
 msgid "The product is mandatory for type PRODUCT."
 msgstr ""
 
-#: sponsorship/models.py:208
+#: sponsorship/models.py:217
 msgid "The newsletter is mandatory for type NEWSLETTER."
 msgstr ""
 

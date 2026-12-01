@@ -10,10 +10,11 @@ from jsoneditor.forms import JSONEditor
 
 import notify.tasks
 from notify.enums import EmailType
-from sponsorship.api.entity_tier import get_diploma_pdf
+from sponsorship.api.entity_tier_reward import get_diploma_pdf
 from sponsorship.enums import EntityTierStatus
 from sponsorship.models import (
     EntityTier,
+    EntityTierReward,
     Reward,
     RewardGroup,
     Sponsorship,
@@ -148,6 +149,11 @@ def send_donation_paid_email(modeladmin, request, queryset):
         )
 
 
+class EntityTierRewardAdmin(admin.TabularInline):
+    model = EntityTierReward
+    extra = 0
+
+
 @admin.register(EntityTier)
 class EntityTierAdmin(admin.ModelAdmin):
     search_fields = (
@@ -171,6 +177,7 @@ class EntityTierAdmin(admin.ModelAdmin):
     list_filter = ("date_from", "date_to", "tier", "status")
     raw_id_fields = ("entity",)
     ordering = ("-created_at",)
+    inlines = (EntityTierRewardAdmin,)
     actions = (send_donation_paid_email,)
 
     def get_urls(self):

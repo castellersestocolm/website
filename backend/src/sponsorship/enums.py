@@ -16,6 +16,7 @@ class RewardType(IntEnum):
     GENERAL = 10
     PRODUCT = 20
     NEWSLETTER = 30
+    DIPLOMA = 40
 
 
 class EntityTierStatus(IntEnum):
