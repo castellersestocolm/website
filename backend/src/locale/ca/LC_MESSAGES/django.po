@@ -715,8 +715,8 @@ msgid ""
 "Your donation has been received! We want to thank you for your help again "
 "and give you our warmest regards all the way from Stockholm, Sweden."
 msgstr ""
-"Hem rebut la vostra donació! Us volem tornar a donar les gràcies per la vostra "
-"ajuda i també enviar-vos un record des d'Estocolm, Suècia."
+"Hem rebut la vostra donació! Et volem tornar a donar les gràcies per la teva "
+"ajuda i també enviar-te records des d'Estocolm, Suècia."
 
 #: comunicat/templates/email/org/user/imported.html:5
 msgid ""
