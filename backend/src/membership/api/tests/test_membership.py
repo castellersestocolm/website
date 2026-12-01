@@ -406,7 +406,7 @@ class TestRenew(NumOperationsMixin, TestCase):
         self.assertEqual(membership_module_towers_obj.amount, Money(450, "SEK"))
 
     def test_renew__status_active_current(self, *args, **kwargs):
-        with self.assertNumOperations(num=0, num_selects=7):
+        with self.assertNumOperations(num=0, num_selects=5):
             membership_obj = renew(
                 membership_id=self.membership_4_user_6_obj.id,
             )

@@ -57,8 +57,13 @@ def get_membership_date_to(months: int) -> datetime.date | None:
     today = timezone.localdate()
 
     # Add one month of grace period (memberships get to cover +1 month)
-    grace_year = today.year + (today.month + months) // 12
-    grace_month = (today.month + months) % 12 + 1
+    grace_year = (
+        today.year
+        + (today.month + months - 1 + settings.MODULE_ALL_MEMBERSHIP_GRACE_MONTHS) // 12
+    )
+    grace_month = (
+        today.month + months - 1 + settings.MODULE_ALL_MEMBERSHIP_GRACE_MONTHS
+    ) % 12 + 1
     grace_day = min(today.day, calendar.monthrange(grace_year, grace_month)[1])
     date_to = today.replace(
         day=grace_day,
