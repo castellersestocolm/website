@@ -1,4 +1,3 @@
-import tempfile
 from uuid import UUID
 
 from django.conf import settings
@@ -37,7 +36,7 @@ from payment.models import (
     PaymentRequest,
     PaymentRequestLine,
 )
-from sponsorship.api.entity_tier import get_diploma_pdf
+from sponsorship.enums import RewardType
 from sponsorship.models import EntityTier, EntityTierReward
 from user.enums import FamilyMemberStatus
 from user.models import FamilyMember, User
@@ -583,21 +582,20 @@ def get_entity_tier_email_render(
 
     entity_obj = payment.api.entity.get_entity_by_key(email=email or user_obj.email)
 
-    # TODO: Only run this if the tier has the diploma reward
-    diploma_pdf = get_diploma_pdf(entity_tier_id=entity_tier_id)
+    attachments = []
 
-    with tempfile.NamedTemporaryFile(delete=True) as output:
-        output.write(diploma_pdf)
-        output.flush()
-
-        output = open(output.name, "rb")
-
-        attachments = [
-            (
-                "Diploma.pdf",
-                output.read(),
+    for entity_tier_reward_obj in entity_tier_obj.rewards.all():
+        if (
+            entity_tier_reward_obj.reward.type == RewardType.DIPLOMA
+            and entity_tier_reward_obj.file
+        ):
+            attachments.append(
+                (
+                    "Diploma.pdf",
+                    entity_tier_reward_obj.file.read(),
+                )
             )
-        ]
+            break
 
     return EmailRender(
         subject=subject,

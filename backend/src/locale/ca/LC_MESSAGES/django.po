@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 21:31+0100\n"
+"POT-Creation-Date: 2026-12-01 20:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,8 +21,8 @@ msgstr ""
 #: activity/admin.py:56 activity/admin.py:150 data/admin.py:38 data/admin.py:69
 #: data/admin.py:93 legal/admin.py:30 legal/admin.py:75 legal/admin.py:99
 #: notify/admin.py:278 order/admin.py:659 payment/admin.py:682
-#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:67
-#: sponsorship/admin.py:102 sponsorship/admin.py:137
+#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:62
+#: sponsorship/admin.py:97 sponsorship/admin.py:132
 msgid "name"
 msgstr "nom"
 
@@ -438,7 +438,7 @@ msgstr "Aquí tens un resum dels detalls de l'esdeveniment."
 
 #: comunicat/templates/email/org/event/register.html:9
 #: comunicat/templates/email/towers/event/register.html:9
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:259
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:270
 msgid "Date"
 msgstr "Data"
 
@@ -715,6 +715,8 @@ msgid ""
 "Your donation has been received! We want to thank you for your help again "
 "and give you our warmest regards all the way from Stockholm, Sweden."
 msgstr ""
+"Hem rebut la vostra donació! Us volem tornar a donar les gràcies per la vostra "
+"ajuda i també enviar-vos un record des d'Estocolm, Suècia."
 
 #: comunicat/templates/email/org/user/imported.html:5
 msgid ""
@@ -899,6 +901,18 @@ msgstr ""
 "Al teu perfil trobaràs les instruccions per renovar la quota així com la "
 "informació de pagament."
 
+#: comunicat/templates/email/towers/sponsorship/paid.html:8
+msgid ""
+"As a thank you, we also want to send you the following diploma for your "
+"contribution. You can find the file as an attachment."
+msgstr ""
+"Per donar-te les gràcies, també volem enviar-te el següent diploma per la "
+"teva contribució. El trobaràs com a fitxer adjunt."
+
+#: comunicat/templates/email/towers/sponsorship/paid.html:9
+msgid "Diploma"
+msgstr "Diploma"
+
 #: comunicat/templates/email/towers/user/imported.html:5
 msgid ""
 "We are very excited to introduce to you our new website, a new way of "
@@ -1012,7 +1026,7 @@ msgstr "Sí"
 
 #: comunicat/templates/pdf/org/registration.html:83
 #: comunicat/templates/pdf/towers/registration.html:83 event/api/export.py:54
-#: membership/api/export.py:54 payment/consts.py:48
+#: membership/api/export.py:54 payment/consts.py:49
 msgid "Phone"
 msgstr "Telèfon"
 
@@ -1020,19 +1034,21 @@ msgstr "Telèfon"
 msgid "Quantity"
 msgstr "Quantitat"
 
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:267
-msgid ""
-"In recognition of their contribution to growing and keeping Catalan culture"
-msgstr ""
-"En reconeixement a la seva contribució per fer créixer i mantenir viva la cultura"
-
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:270
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:283
 msgid ""
 "and human towers alive in Stockholm and Sweden through Castellers d'Estocolm."
 msgstr ""
-"catalana i castellera a Estocolm i Suècia a través dels Castellers d'Estocolm."
+"catalana i castellera a Estocolm i Suècia a través dels Castellers "
+"d'Estocolm."
 
-#: comunicat/templates/pdf/towers/sponsorship/diploma.html:1034
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:294
+msgid ""
+"In recognition of their contribution to growing and keeping Catalan culture"
+msgstr ""
+"En reconeixement a la seva contribució per fer créixer i mantenir viva la "
+"cultura"
+
+#: comunicat/templates/pdf/towers/sponsorship/diploma.html:1060
 msgid "This diploma has been awarded to"
 msgstr "Aquest diploma s'ha atorgat a"
 
@@ -1226,7 +1242,7 @@ msgstr "Membres"
 
 #: membership/api/export.py:56 payment/api/__init__.py:184
 #: payment/api/provider/se_swish.py:49 payment/managers.py:178
-#: payment/managers.py:505
+#: payment/managers.py:514
 msgid "Membership"
 msgstr "Quota"
 
@@ -1242,7 +1258,7 @@ msgstr "Data fins a"
 msgid "Send email"
 msgstr "Envia el correu"
 
-#: notify/admin.py:146 notify/admin.py:207
+#: notify/admin.py:146 notify/admin.py:207 sponsorship/models.py:302
 msgid "preview"
 msgstr ""
 
@@ -1266,11 +1282,11 @@ msgstr "Mostra l'assistència"
 msgid "View user"
 msgstr ""
 
-#: notify/api/template.py:260
+#: notify/api/template.py:263
 msgid "Sign-up for the upcoming performances"
 msgstr "Confirma l'assistència a les properes actuacions"
 
-#: notify/api/template.py:434
+#: notify/api/template.py:437
 msgid "receipt"
 msgstr "rebut"
 
@@ -1356,10 +1372,8 @@ msgid "Your payment has been processed"
 msgstr "El vostre pagament s'ha processat"
 
 #: notify/consts.py:110 notify/consts.py:202
-#, fuzzy
-#| msgid "Thank you for your order"
 msgid "Thank you for your donation"
-msgstr "Gràcies per la teva comanda"
+msgstr "Gràcies per la teva donació"
 
 #: notify/consts.py:132
 msgid "Welcome to Castellers d'Estocolm"
@@ -1433,7 +1447,7 @@ msgstr "entrega"
 msgid "payment"
 msgstr "pagament"
 
-#: order/api/__init__.py:431
+#: order/api/__init__.py:446
 msgid "The amount of some products exceed the available stock."
 msgstr ""
 
@@ -1512,7 +1526,7 @@ msgid "file"
 msgstr "fitxer"
 
 #: payment/api/__init__.py:195 payment/api/provider/se_swish.py:64
-#: payment/managers.py:229
+#: payment/managers.py:238
 msgid "Payment"
 msgstr "Pagament"
 
@@ -1523,7 +1537,7 @@ msgid "Payment fee"
 msgstr "Pagament"
 
 #: payment/api/__init__.py:205 payment/api/provider/se_swish.py:67
-#: payment/managers.py:223
+#: payment/managers.py:232
 msgid "Order"
 msgstr "Comanda"
 
@@ -1533,7 +1547,7 @@ msgstr "Comanda"
 msgid "Order fee"
 msgstr "Comanda"
 
-#: payment/api/__init__.py:350 payment/managers.py:433
+#: payment/api/__init__.py:350 payment/managers.py:442
 msgid "Delivery"
 msgstr "Entrega"
 
@@ -1545,19 +1559,19 @@ msgstr "Pagaments"
 msgid "Receipts"
 msgstr "Rebuts"
 
-#: payment/consts.py:44
+#: payment/consts.py:45
 msgid "IBAN"
 msgstr "IBAN"
 
-#: payment/consts.py:45
+#: payment/consts.py:46
 msgid "Bank"
 msgstr "Banc"
 
-#: payment/consts.py:46
+#: payment/consts.py:47
 msgid "Account number"
 msgstr "Número de compte"
 
-#: payment/consts.py:47
+#: payment/consts.py:48
 msgid "Clearing number"
 msgstr "Número d’autorització"
 
@@ -1569,15 +1583,19 @@ msgstr "Actualització quota"
 msgid "Payment request"
 msgstr "Petició de pagament"
 
-#: payment/managers.py:555
+#: payment/managers.py:224
+msgid "Donation"
+msgstr "Donació"
+
+#: payment/managers.py:564
 msgid "Unspecified"
 msgstr "Sense especificar"
 
-#: payment/managers.py:587
+#: payment/managers.py:596
 msgid "(and more)"
 msgstr "(i més)"
 
-#: payment/managers.py:590
+#: payment/managers.py:599
 msgid "Expense"
 msgstr "Despesa"
 
@@ -1651,15 +1669,15 @@ msgstr ""
 msgid "product accounts"
 msgstr ""
 
-#: sponsorship/models.py:75
+#: sponsorship/models.py:84
 msgid "The event is mandatory for type EVENT."
 msgstr ""
 
-#: sponsorship/models.py:204
+#: sponsorship/models.py:213
 msgid "The product is mandatory for type PRODUCT."
 msgstr ""
 
-#: sponsorship/models.py:208
+#: sponsorship/models.py:217
 msgid "The newsletter is mandatory for type NEWSLETTER."
 msgstr ""
 
