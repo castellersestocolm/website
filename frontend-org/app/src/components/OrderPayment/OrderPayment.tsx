@@ -443,7 +443,7 @@ export default function OrderPayment({
               >
                 {amountToString(order.amount.amount)} {order.amount.currency}
               </Typography>
-              {isMobile ? (
+              {isMobile &&
                 order.payment_order &&
                 order.payment_order.extra &&
                 order.payment_order.extra.request_token && (
@@ -463,19 +463,7 @@ export default function OrderPayment({
                   >
                     {t("pages.order-payment.providers-se-swish.open")}
                   </Button>
-                )
-              ) : (
-                <Button
-                  variant="contained"
-                  type="button"
-                  color="primary"
-                  disableElevation
-                  onClick={() => handleCompleteOrder()}
-                  className={styles.providerSwishButton}
-                >
-                  {t("pages.order-payment.providers-se-swish.complete")}
-                </Button>
-              )}
+                )}
             </Box>
           ) : (
             <Box className={styles.providerBox}>
