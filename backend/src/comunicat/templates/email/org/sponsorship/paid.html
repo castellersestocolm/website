@@ -3,12 +3,10 @@
 
 {% block email_body %}
     <p>{% trans "Your donation has been received! We want to thank you for your help again and give you our warmest regards all the way from Stockholm, Sweden." %}</p>
-    <style type="text/css">
-.tg  {border-collapse:collapse;border-spacing:0;}
-.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg .tg-hfk9{background:none;border:none;text-align:left;vertical-align:top}
-</style>
+    {% for entity_tier_reward_obj in entity_tier_obj.rewards.all %}
+        {% if entity_tier_reward_obj.reward.type == 40 and entity_tier_reward_obj.preview %}
+            <p>{% trans "As a thank you, we also want to send you the following diploma for your contribution. You can find the file as an attachment." %}</p>
+            <img style="margin-bottom: 1rem;border-radius: 4px;border: 1px solid #d4d4d4" src="{{ entity_tier_reward_obj|entity_tier_reward_preview_base_64 }}" width="100%" alt='{% trans "Diploma" %}' />
+        {% endif %}
+    {% endfor %}
 {% endblock %}
