@@ -36,72 +36,74 @@ async function main() {
                 let transactionData = {"external_id": externalId};
                 for (let n = 0; n < transactionRows.length; n++) {
                     const transactionRow = transactionRows[n];
-                    const transactionKey = transactionRow.children[0].textContent.toLowerCase().replace(/[^0-9a-zA-ZäöåÄÖÅ]/g, "");
-                    const transactionValue = transactionRow.children[1].textContent.replace("\n", " ");
-                    const transactionValueLower = transactionValue.toLowerCase();
-                    switch (transactionKey) {
-                        case "rubrik":
-                            if(transactionValueLower.includes("swish")){
-                                transactionData["method"] = "se_swish";
-                            }
-                            else {
-                                transactionData["method"] = "transfer";
-                                if(!("sender" in transactionData)) {
-                                    transactionData["sender"] = transactionValue;
+                    if (transactionRow.children.length > 1){
+                        const transactionKey = transactionRow.children[0].textContent.toLowerCase().replace(/[^0-9a-zA-ZäöåÄÖÅ]/g, "");
+                        const transactionValue = transactionRow.children[1].textContent.replace("\n", " ");
+                        const transactionValueLower = transactionValue.toLowerCase();
+                        switch (transactionKey) {
+                            case "rubrik":
+                                if(transactionValueLower.includes("swish")){
+                                    transactionData["method"] = "se_swish";
                                 }
-                            }
-                            break;
-                        case "belopp":
-                            let amount = transactionValue.split(" ");
-                            amount.pop();
-                            transactionData["amount"] = amount.join(" ");
-                            break;
-                        case "datumförkontohändelse":
-                            transactionData["date_accounting"] = transactionValue;
-                            break;
-                        case "önskatbetalningsdatum":
-                            transactionData["date_accounting"] = transactionValue;
-                            break;
-                        case "bokföringsdag":
-                            transactionData["date_accounting"] = transactionValue;
-                            break;
-                        case "datum":
-                            transactionData["date_accounting"] = transactionValue;
-                            break;
-                        case "räntedag":
-                            transactionData["date_interest"] = transactionValue;
-                            break;
-                        case "namn":
-                            transactionData["sender"] = transactionValue;
-                            break;
-                        case "frånnamnbank":
-                            transactionData["sender"] = transactionValue;
-                            break;
-                        case "mottagare":
-                            transactionData["sender"] = transactionValue;
-                            break;
-                        case "meddelandeocr":
-                            transactionData["text"] = transactionValue;
-                            break;
-                        case "egnaanteckningar":
-                            if(!("text" in transactionData)) {
-                                transactionData["notes"] = transactionValue;
-                            }
-                            break;
-                        case "referensnummerswish":
-                            transactionData["reference"] = transactionValue;
-                            break;
-                        case "ytterligaredetaljer":
-                            if(!("text" in transactionData)) {
+                                else {
+                                    transactionData["method"] = "transfer";
+                                    if(!("sender" in transactionData)) {
+                                        transactionData["sender"] = transactionValue;
+                                    }
+                                }
+                                break;
+                            case "belopp":
+                                let amount = transactionValue.split(" ");
+                                amount.pop();
+                                transactionData["amount"] = amount.join(" ");
+                                break;
+                            case "datumförkontohändelse":
+                                transactionData["date_accounting"] = transactionValue;
+                                break;
+                            case "önskatbetalningsdatum":
+                                transactionData["date_accounting"] = transactionValue;
+                                break;
+                            case "bokföringsdag":
+                                transactionData["date_accounting"] = transactionValue;
+                                break;
+                            case "datum":
+                                transactionData["date_accounting"] = transactionValue;
+                                break;
+                            case "räntedag":
+                                transactionData["date_interest"] = transactionValue;
+                                break;
+                            case "namn":
+                                transactionData["sender"] = transactionValue;
+                                break;
+                            case "frånnamnbank":
+                                transactionData["sender"] = transactionValue;
+                                break;
+                            case "mottagare":
+                                transactionData["sender"] = transactionValue;
+                                break;
+                            case "meddelandeocr":
                                 transactionData["text"] = transactionValue;
-                            }
-                            break;
-                        case "mottagarenstelefonnummer":
-                            transactionData["se_swish:phone_receiver"] = transactionValue;
-                            break;
-                        case "avsändarenstelefonnummer":
-                            transactionData["se_swish:phone_sender"] = transactionValue;
-                            break;
+                                break;
+                            case "egnaanteckningar":
+                                if(!("text" in transactionData)) {
+                                    transactionData["notes"] = transactionValue;
+                                }
+                                break;
+                            case "referensnummerswish":
+                                transactionData["reference"] = transactionValue;
+                                break;
+                            case "ytterligaredetaljer":
+                                if(!("text" in transactionData)) {
+                                    transactionData["text"] = transactionValue;
+                                }
+                                break;
+                            case "mottagarenstelefonnummer":
+                                transactionData["se_swish:phone_receiver"] = transactionValue;
+                                break;
+                            case "avsändarenstelefonnummer":
+                                transactionData["se_swish:phone_sender"] = transactionValue;
+                                break;
+                        }
                     }
                 }
                 let transactionLine = "";

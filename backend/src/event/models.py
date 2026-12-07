@@ -439,6 +439,24 @@ class Event(StandardModel, Timestamps):
         if validation_errors:
             raise ValidationError(validation_errors)
 
+    def sync(self):
+        if self.course:
+            import activity.tasks
+
+            # Sync program with Google Drive
+            transaction.on_commit(
+                lambda: activity.tasks.sync_program.delay(
+                    program_id=self.course.program_id
+                )
+            )
+        else:  # noqa: C901
+            import event.tasks
+
+            # Sync event with Google Drive
+            transaction.on_commit(
+                lambda: event.tasks.sync_event.delay(event_id=self.id)
+            )
+
     def save(self, *args, **kwargs):  # noqa: C901
         import event.tasks
 
@@ -493,20 +511,7 @@ class Event(StandardModel, Timestamps):
         elif hasattr(self, "google_event"):
             transaction.on_commit(lambda: self.google_event.delete())
 
-        if self.course:
-            import activity.tasks
-
-            # Sync program with Google Drive
-            transaction.on_commit(
-                lambda: activity.tasks.sync_program.delay(
-                    program_id=self.course.program_id
-                )
-            )
-        else:
-            # Sync event with Google Drive
-            transaction.on_commit(
-                lambda: event.tasks.sync_event.delay(event_id=self.id)
-            )
+        self.sync()
 
         if self.module == Module.TOWERS:
             import pinyator.tasks
@@ -886,6 +891,9 @@ class Registration(StandardModel, Timestamps):
                             "item_id",
                         )
                     )
+
+        if self.event:
+            self.event.sync()
 
         if not self.pk or self.status != self.__status:
             import event.tasks
