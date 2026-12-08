@@ -49,6 +49,9 @@ class EntityFactory(DjangoModelFactory):
     firstname = SelfAttribute("user.firstname")
     lastname = SelfAttribute("user.lastname")
     phone = SelfAttribute("user.phone")
+    birthday = SelfAttribute("user.birthday")
+
+    preferred_language = SelfAttribute("user.preferred_language")
 
     user = SubFactory("user.tests.factories.UserFactory")
 

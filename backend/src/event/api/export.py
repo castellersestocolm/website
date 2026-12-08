@@ -91,7 +91,9 @@ def export_event(event_id: UUID) -> BytesIO:
                 else registration_obj.entity.lastname
             )
             age = (
-                registration_obj.entity.user.age if registration_obj.entity.user else ""
+                registration_obj.entity.age
+                if not registration_obj.entity.is_adult
+                else None
             )
             email = (
                 registration_obj.entity.user.email

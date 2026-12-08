@@ -74,6 +74,6 @@ def clean_pending_registrations() -> None:
     event.api.registration.clean_pending_registrations()
 
 
-@shared_task(rate_limit="1/m")
+@shared_task(rate_limit="4/m")
 def sync_event(event_id: UUID) -> None:
     event.api.google_drive.sync_event(event_id=event_id)

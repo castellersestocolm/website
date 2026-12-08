@@ -227,7 +227,7 @@ class TestExportEvent(NumOperationsMixin, TestCase):
             [
                 "firstname-1",
                 "lastname-1",
-                self.user_member_1_obj.age,
+                None,
                 "lastname-1",
                 "user-member-1@domain-test.org",
                 self.user_member_1_obj.phone,
@@ -278,7 +278,7 @@ class TestExportEvent(NumOperationsMixin, TestCase):
             [
                 "firstname-6",
                 "lastname-6",
-                self.entity_external_1_obj.age,
+                None,
                 "lastname-6",
                 "external-1@domain-test.org",
                 self.entity_external_1_obj.phone,
@@ -323,7 +323,7 @@ class TestExportEvent(NumOperationsMixin, TestCase):
             [
                 "firstname-4",
                 "lastname-4",
-                self.user_member_4_obj.age,
+                None,
                 "lastname-4-lastname-5",
                 "user-member-4@domain-test.org",
                 self.user_member_4_obj.phone,
@@ -336,7 +336,7 @@ class TestExportEvent(NumOperationsMixin, TestCase):
             [
                 "firstname-5",
                 "lastname-5",
-                self.user_member_5_obj.age,
+                None,
                 "lastname-4-lastname-5",
                 "user-member-5@domain-test.org",
                 self.user_member_5_obj.phone,
@@ -349,7 +349,7 @@ class TestExportEvent(NumOperationsMixin, TestCase):
             [
                 "firstname-7",
                 "lastname-7",
-                self.entity_external_1_obj.age,
+                None,
                 "lastname-7",
                 "external-2@domain-test.org",
                 self.entity_external_2_obj.phone,
