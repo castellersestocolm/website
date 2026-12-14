@@ -32,7 +32,6 @@ import {
   apiUserFamilyMemberRequestReject,
   apiUserFamilyMemberRequestAccept,
   apiUserMe,
-  apiOrderMembershipCreate,
 } from "../../api";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../routes";
@@ -429,26 +428,7 @@ function UserDashboardPage() {
   }, [user, i18n.resolvedLanguage, setExpenses, expensePage]);
 
   function handleMembershipProcess() {
-    if (membership) {
-      const cartModules = membership.modules.map((module: any) => {
-        return { id: module.id };
-      });
-
-      apiOrderMembershipCreate(cartModules).then((response) => {
-        if (response.status === 201) {
-          navigate(
-            ROUTES["membership-payment"].path.replace(":id", response.data.id),
-          );
-        } else {
-          setMessages([
-            { message: t("pages.order-cart.order.error"), type: "error" },
-          ]);
-          setTimeout(() => setMessages(undefined), 10000);
-        }
-      });
-    } else {
-      navigate(ROUTES.membership.path);
-    }
+    navigate(ROUTES.membership.path);
   }
 
   function handleWordpressSubmit() {
