@@ -7,7 +7,8 @@
         <li>{% trans "Amount" %}: <strong>{{ membership_amount }} SEK</strong></li>
         <li>{% trans "Valid" %}: <strong>{{ membership_date_from|date_add_days:1|date:"Y-m-d" }} → {{ membership_date_to|date:"Y-m-d" }}</strong></li>
     </ul>
-    <p>{% trans "In your dashboard you can find instructions on how to renew your membership as well as the payment information." %}</p>
+    <p>{% trans "Remember that if you have children attending the playtime in Catalan you will have to register them and pay the fee for the new year separately." %}</p>
+    <p>{% trans "You can find the form to renew your membership in the following page." %}</p>
 {% endblock %}
 
 {% block email_button_url %}{% full_towers_url "user/dashboard/" %}{% endblock %}

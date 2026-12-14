@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 20:01+0100\n"
+"POT-Creation-Date: 2026-12-14 14:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,8 +21,8 @@ msgstr ""
 #: activity/admin.py:56 activity/admin.py:150 data/admin.py:38 data/admin.py:69
 #: data/admin.py:93 legal/admin.py:30 legal/admin.py:75 legal/admin.py:99
 #: notify/admin.py:278 order/admin.py:659 payment/admin.py:682
-#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:62
-#: sponsorship/admin.py:97 sponsorship/admin.py:132
+#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:63
+#: sponsorship/admin.py:98 sponsorship/admin.py:133
 msgid "name"
 msgstr "nom"
 
@@ -623,15 +623,11 @@ msgstr ""
 
 #: comunicat/templates/email/org/membership/renew.html:10
 msgid ""
-"This year playtime in Catalan will have an added cost per kid and includes "
-"an improved schedule and activity plan. If you want to register your kid for "
-"playtime you need to mark the checkbox, the total amount to be paid will be "
-"updated automatically."
+"Remember that if you have children attending the playtime in Catalan you "
+"will have to register them and pay the fee for the new year separately."
 msgstr ""
-"Enguany l'esplai tindrà un cost afegit per criatura i inclou una nova "
-"estructura i pla d'activitats. Si vols registrar la teva canalla per "
-"l'esplai has de seleccionar la casella corresponent, la quantitat total a "
-"pagar s'actualitzarà automàticament."
+"Recorda que si tens canalla que vol seguir a l'esplai en català hauràs "
+"de registrar-la i pagar la quota corresponent pel nou any de forma separada."
 
 #: comunicat/templates/email/org/membership/renew.html:11
 msgid "You can find the form to renew your membership in the following page."
@@ -717,6 +713,20 @@ msgid ""
 msgstr ""
 "Hem rebut la vostra donació! Et volem tornar a donar les gràcies per la teva "
 "ajuda i també enviar-te records des d'Estocolm, Suècia."
+
+#: comunicat/templates/email/org/sponsorship/paid.html:8
+#: comunicat/templates/email/towers/sponsorship/paid.html:8
+msgid ""
+"As a thank you, we also want to send you the following diploma for your "
+"contribution. You can find the file as an attachment."
+msgstr ""
+"Per donar-te les gràcies, també volem enviar-te el següent diploma per la "
+"teva contribució. El trobaràs com a fitxer adjunt."
+
+#: comunicat/templates/email/org/sponsorship/paid.html:9
+#: comunicat/templates/email/towers/sponsorship/paid.html:9
+msgid "Diploma"
+msgstr "Diploma"
 
 #: comunicat/templates/email/org/user/imported.html:5
 msgid ""
@@ -900,18 +910,6 @@ msgid ""
 msgstr ""
 "Al teu perfil trobaràs les instruccions per renovar la quota així com la "
 "informació de pagament."
-
-#: comunicat/templates/email/towers/sponsorship/paid.html:8
-msgid ""
-"As a thank you, we also want to send you the following diploma for your "
-"contribution. You can find the file as an attachment."
-msgstr ""
-"Per donar-te les gràcies, també volem enviar-te el següent diploma per la "
-"teva contribució. El trobaràs com a fitxer adjunt."
-
-#: comunicat/templates/email/towers/sponsorship/paid.html:9
-msgid "Diploma"
-msgstr "Diploma"
 
 #: comunicat/templates/email/towers/user/imported.html:5
 msgid ""
@@ -1103,12 +1101,12 @@ msgstr "Hi ha assistit"
 msgid "event series"
 msgstr ""
 
-#: event/models.py:162 event/models.py:556 product/models.py:149
+#: event/models.py:162 event/models.py:561 product/models.py:149
 #: product/models.py:154
 msgid "Team's module must match module."
 msgstr ""
 
-#: event/models.py:263 event/models.py:729
+#: event/models.py:263 event/models.py:734
 msgid "The email template type must be EVENT_REMINDER."
 msgstr ""
 
@@ -1164,31 +1162,31 @@ msgstr "El membre familiar ha de ser menor de %s per poder-lo crear."
 msgid "The type must match the series type."
 msgstr "El membre familiar ha de ser menor de %s per poder-lo crear."
 
-#: event/models.py:644 payment/models.py:342
+#: event/models.py:649 payment/models.py:342
 msgid "The data field doesn't contain the required keys."
 msgstr ""
 
-#: event/models.py:734
+#: event/models.py:739
 #, fuzzy
 #| msgid "The family member must be below %s to create."
 msgid "The email template module must match the event reminder module."
 msgstr "El membre familiar ha de ser menor de %s per poder-lo crear."
 
-#: event/models.py:738
+#: event/models.py:743
 #, fuzzy
 #| msgid "The family member must be below %s to create."
 msgid "The email template module must match the event module."
 msgstr "El membre familiar ha de ser menor de %s per poder-lo crear."
 
-#: event/models.py:786 event/models.py:787
+#: event/models.py:791 event/models.py:792
 msgid "event accounts"
 msgstr ""
 
-#: event/models.py:802
+#: event/models.py:807
 msgid "event link"
 msgstr ""
 
-#: event/models.py:803
+#: event/models.py:808
 msgid "event links"
 msgstr ""
 
@@ -1258,7 +1256,7 @@ msgstr "Data fins a"
 msgid "Send email"
 msgstr "Envia el correu"
 
-#: notify/admin.py:146 notify/admin.py:207 sponsorship/models.py:302
+#: notify/admin.py:146 notify/admin.py:207 sponsorship/models.py:303
 msgid "preview"
 msgstr ""
 
@@ -1282,11 +1280,11 @@ msgstr "Mostra l'assistència"
 msgid "View user"
 msgstr ""
 
-#: notify/api/template.py:263
+#: notify/api/template.py:261
 msgid "Sign-up for the upcoming performances"
 msgstr "Confirma l'assistència a les properes actuacions"
 
-#: notify/api/template.py:437
+#: notify/api/template.py:435
 msgid "receipt"
 msgstr "rebut"
 
@@ -1772,6 +1770,17 @@ msgstr "La categoria és obligatòria per comptes amb matrius."
 #: user/models.py:237
 msgid "families"
 msgstr "famílies"
+
+#~ msgid ""
+#~ "This year playtime in Catalan will have an added cost per kid and "
+#~ "includes an improved schedule and activity plan. If you want to register "
+#~ "your kid for playtime you need to mark the checkbox, the total amount to "
+#~ "be paid will be updated automatically."
+#~ msgstr ""
+#~ "Enguany l'esplai tindrà un cost afegit per criatura i inclou una nova "
+#~ "estructura i pla d'activitats. Si vols registrar la teva canalla per "
+#~ "l'esplai has de seleccionar la casella corresponent, la quantitat total a "
+#~ "pagar s'actualitzarà automàticament."
 
 #~ msgid ""
 #~ "You have now completed the registration process and are part of the "

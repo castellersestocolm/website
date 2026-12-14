@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:58+0100\n"
+"POT-Creation-Date: 2026-12-14 14:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,8 +21,8 @@ msgstr ""
 #: activity/admin.py:56 activity/admin.py:150 data/admin.py:38 data/admin.py:69
 #: data/admin.py:93 legal/admin.py:30 legal/admin.py:75 legal/admin.py:99
 #: notify/admin.py:278 order/admin.py:659 payment/admin.py:682
-#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:62
-#: sponsorship/admin.py:97 sponsorship/admin.py:132
+#: payment/admin.py:1153 product/admin.py:110 sponsorship/admin.py:63
+#: sponsorship/admin.py:98 sponsorship/admin.py:133
 msgid "name"
 msgstr "namn"
 
@@ -619,15 +619,11 @@ msgstr ""
 
 #: comunicat/templates/email/org/membership/renew.html:10
 msgid ""
-"This year playtime in Catalan will have an added cost per kid and includes "
-"an improved schedule and activity plan. If you want to register your kid for "
-"playtime you need to mark the checkbox, the total amount to be paid will be "
-"updated automatically."
+"Remember that if you have children attending the playtime in Catalan you "
+"will have to register them and pay the fee for the new year separately."
 msgstr ""
-"I år kommer fritids på katalanska att ha extra kostnad per barn som "
-"inkluderar ett förbättrat schema och aktivitetsplan. Om du vill anmäla ditt "
-"barn till fritids måste du markera kryssrutan, det totala beloppet som ska "
-"betalas kommer att uppdateras automatiskt."
+"Kom ihåg att om du har barn som deltar i fritids på katalanska, måste du "
+"anmäla dem och betala avgiften för det nya året separat."
 
 #: comunicat/templates/email/org/membership/renew.html:11
 msgid "You can find the form to renew your membership in the following page."
@@ -710,8 +706,26 @@ msgid ""
 "Your donation has been received! We want to thank you for your help again "
 "and give you our warmest regards all the way from Stockholm, Sweden."
 msgstr ""
-"Din gåva har tagits emot! Vi vill tacka dig igen för din hjälp och skicka våra "
-"varmaste hälsningar hela vägen från Stockholm, Sverige."
+"Din gåva har tagits emot! Vi vill tacka dig igen för din hjälp och skicka "
+"våra varmaste hälsningar hela vägen från Stockholm, Sverige."
+
+#: comunicat/templates/email/org/sponsorship/paid.html:8
+#: comunicat/templates/email/towers/sponsorship/paid.html:8
+#, fuzzy
+#| msgid ""
+#| "As a thank you, we also want to send you the following diploma for your "
+#| "contribution. You can also find the file as an attachment."
+msgid ""
+"As a thank you, we also want to send you the following diploma for your "
+"contribution. You can find the file as an attachment."
+msgstr ""
+"För att tacka dig vill vi också skicka följande diplom till dig. Du hittar "
+"filen som en bilaga."
+
+#: comunicat/templates/email/org/sponsorship/paid.html:9
+#: comunicat/templates/email/towers/sponsorship/paid.html:9
+msgid "Diploma"
+msgstr "Diplom"
 
 #: comunicat/templates/email/org/user/imported.html:5
 msgid ""
@@ -895,18 +909,6 @@ msgid ""
 msgstr ""
 "På din profil hittar du instruktioner om hur du kan förnya ditt medlemskap "
 "samt betalningsinformationen."
-
-#: comunicat/templates/email/towers/sponsorship/paid.html:8
-msgid ""
-"As a thank you, we also want to send you the following diploma for your "
-"contribution. You can also find the file as an attachment."
-msgstr ""
-"För att tacka dig vill vi också skicka följande diplom till dig. Du hittar "
-"filen som en bilaga."
-
-#: comunicat/templates/email/towers/sponsorship/paid.html:9
-msgid "Diploma"
-msgstr "Diplom"
 
 #: comunicat/templates/email/towers/user/imported.html:5
 msgid ""
@@ -1098,12 +1100,12 @@ msgstr "Deltog"
 msgid "event series"
 msgstr ""
 
-#: event/models.py:162 event/models.py:556 product/models.py:149
+#: event/models.py:162 event/models.py:561 product/models.py:149
 #: product/models.py:154
 msgid "Team's module must match module."
 msgstr ""
 
-#: event/models.py:263 event/models.py:729
+#: event/models.py:263 event/models.py:734
 msgid "The email template type must be EVENT_REMINDER."
 msgstr ""
 
@@ -1159,31 +1161,31 @@ msgstr "Familjemedlemmen måste vara under %s för att skapa."
 msgid "The type must match the series type."
 msgstr "Familjemedlemmen måste vara under %s för att skapa."
 
-#: event/models.py:644 payment/models.py:342
+#: event/models.py:649 payment/models.py:342
 msgid "The data field doesn't contain the required keys."
 msgstr ""
 
-#: event/models.py:734
+#: event/models.py:739
 #, fuzzy
 #| msgid "The family member must be below %s to create."
 msgid "The email template module must match the event reminder module."
 msgstr "Familjemedlemmen måste vara under %s för att skapa."
 
-#: event/models.py:738
+#: event/models.py:743
 #, fuzzy
 #| msgid "The family member must be below %s to create."
 msgid "The email template module must match the event module."
 msgstr "Familjemedlemmen måste vara under %s för att skapa."
 
-#: event/models.py:786 event/models.py:787
+#: event/models.py:791 event/models.py:792
 msgid "event accounts"
 msgstr ""
 
-#: event/models.py:802
+#: event/models.py:807
 msgid "event link"
 msgstr ""
 
-#: event/models.py:803
+#: event/models.py:808
 msgid "event links"
 msgstr ""
 
@@ -1253,7 +1255,7 @@ msgstr "Till datum"
 msgid "Send email"
 msgstr "Skicka e-post"
 
-#: notify/admin.py:146 notify/admin.py:207 sponsorship/models.py:302
+#: notify/admin.py:146 notify/admin.py:207 sponsorship/models.py:303
 msgid "preview"
 msgstr ""
 
@@ -1277,11 +1279,11 @@ msgstr "Visa närvaro"
 msgid "View user"
 msgstr ""
 
-#: notify/api/template.py:263
+#: notify/api/template.py:261
 msgid "Sign-up for the upcoming performances"
 msgstr "Registrera dig till kommande uppvisningar"
 
-#: notify/api/template.py:437
+#: notify/api/template.py:435
 msgid "receipt"
 msgstr "kvitto"
 
@@ -1766,6 +1768,17 @@ msgstr "Kategorin måste vara inställd för konto med förälder."
 #: user/models.py:237
 msgid "families"
 msgstr "familjer"
+
+#~ msgid ""
+#~ "This year playtime in Catalan will have an added cost per kid and "
+#~ "includes an improved schedule and activity plan. If you want to register "
+#~ "your kid for playtime you need to mark the checkbox, the total amount to "
+#~ "be paid will be updated automatically."
+#~ msgstr ""
+#~ "I år kommer fritids på katalanska att ha extra kostnad per barn som "
+#~ "inkluderar ett förbättrat schema och aktivitetsplan. Om du vill anmäla "
+#~ "ditt barn till fritids måste du markera kryssrutan, det totala beloppet "
+#~ "som ska betalas kommer att uppdateras automatiskt."
 
 #~ msgid ""
 #~ "En reconeixement a la seva contribució per fer créixer i mantenir viva la "
