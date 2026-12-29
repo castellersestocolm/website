@@ -103,6 +103,24 @@ function HomePage() {
     );
   }
 
+  function getUniqueEvents(events: any[]) {
+    let seriesCodes = new Set();
+    let uniqueEvents = [];
+
+    for (let i = 0; i < events.length; i++) {
+      if (events[i].series) {
+        if (!seriesCodes.has(events[i].series.code)) {
+          seriesCodes.add(events[i].series.code);
+          uniqueEvents.push(events[i]);
+        }
+      } else {
+        uniqueEvents.push(events[i]);
+      }
+    }
+
+    return uniqueEvents;
+  }
+
   function handleEventClick(
     year: string,
     month: string,
@@ -158,30 +176,31 @@ function HomePage() {
       EventType.PERFORMANCE,
     ]).then((response) => {
       if (response.status === 200 && response.data.results.length > 0) {
-        const paidEvent = response.data.results.find(
+        const uniqueEvents = getUniqueEvents(response.data.results);
+        const paidEvent = uniqueEvents.find(
           (event: any) => event.prices && event.prices.length > 0,
         );
         if (paidEvent != null) {
           setHighlightedEvent(paidEvent);
           setOtherHighlightedEvents(
-            response.data.results
+            uniqueEvents
               .filter((event: any) => event.id !== paidEvent.id)
               .slice(0, 4),
           );
         } else {
-          const signupEvent = response.data.results.find(
+          const signupEvent = uniqueEvents.find(
             (event: any) => event.signups && event.signups.length > 0,
           );
           if (signupEvent != null) {
             setHighlightedEvent(signupEvent);
             setOtherHighlightedEvents(
-              response.data.results
+              uniqueEvents
                 .filter((event: any) => event.id !== signupEvent.id)
                 .slice(0, 4),
             );
           } else {
-            setHighlightedEvent(response.data.results[0]);
-            setOtherHighlightedEvents(response.data.results.slice(1, 3));
+            setHighlightedEvent(uniqueEvents[0]);
+            setOtherHighlightedEvents(uniqueEvents.slice(1, 3));
           }
         }
       }
