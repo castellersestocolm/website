@@ -23,7 +23,9 @@ import {
 } from "@mui/material";
 import {
   datetimeToLongString,
+  dateToDayString,
   dateToLongString,
+  dateToMonthString,
   timeToString,
 } from "../../utils/datetime";
 import { useAppContext } from "../../components/AppContext/AppContext";
@@ -47,6 +49,7 @@ import IconArrowOutward from "@mui/icons-material/ArrowOutward";
 import { useTheme, useMediaQuery } from "@mui/material";
 import { getColour } from "../../utils/colour";
 import { getEventIcon } from "../../utils/event";
+import { getExcerpt } from "../../utils/string";
 
 const BACKEND_BASE_URL = new URL(process.env.REACT_APP_ORG_API_URL).origin;
 const TOWERS_BASE_URL = new URL(process.env.REACT_APP_TOWERS_BASE_URL).origin;
@@ -429,6 +432,11 @@ function HomePage() {
                   {otherHighlightedEvents &&
                     otherHighlightedEvents.length > 0 &&
                     otherHighlightedEvents.map((otherHighligtedEvent: any) => {
+                      const eventDescription = otherHighligtedEvent.description
+                        ? otherHighligtedEvent.description
+                        : otherHighligtedEvent.series
+                          ? otherHighligtedEvent.series.description
+                          : undefined;
                       return (
                         <Grid
                           size={{ xs: 12, md: 6 }}
@@ -463,29 +471,40 @@ function HomePage() {
                                             .colour_primary,
                                         )
                                       : theme.palette.secondary.main,
+                                  color:
+                                    otherHighligtedEvent.theme &&
+                                    otherHighligtedEvent.theme.colour_icon
+                                      ? getColour(
+                                          theme,
+                                          otherHighligtedEvent.theme
+                                            .colour_icon,
+                                        )
+                                      : theme.palette.secondary.contrastText,
                                 }}
                                 className={styles.postEventThemeCard}
                               >
-                                <Box
-                                  className={styles.postsEventInnerIcon}
-                                  sx={{
-                                    color:
-                                      otherHighligtedEvent.theme &&
-                                      otherHighligtedEvent.theme.colour_icon
-                                        ? getColour(
-                                            theme,
-                                            otherHighligtedEvent.theme
-                                              .colour_icon,
-                                          )
-                                        : theme.palette.secondary.contrastText,
-                                  }}
+                                <Typography
+                                  gutterBottom
+                                  variant="h3"
+                                  fontWeight={700}
+                                  mb={0}
                                 >
-                                  {getEventIcon(
-                                    otherHighligtedEvent.type,
-                                    otherHighligtedEvent.modules,
-                                    otherHighligtedEvent.theme,
+                                  {dateToDayString(
+                                    i18n.resolvedLanguage,
+                                    otherHighligtedEvent.time_from,
                                   )}
-                                </Box>
+                                </Typography>
+                                <Typography
+                                  gutterBottom
+                                  variant="h5"
+                                  fontWeight={700}
+                                  mb={0}
+                                >
+                                  {dateToMonthString(
+                                    i18n.resolvedLanguage,
+                                    otherHighligtedEvent.time_from,
+                                  )}
+                                </Typography>
                               </Box>
                               <CardContent
                                 className={styles.postCardThemeContent}
@@ -499,23 +518,17 @@ function HomePage() {
                                 >
                                   {otherHighligtedEvent.title}
                                 </Typography>
-                                <Typography gutterBottom variant="body1" mb={0}>
-                                  {dateToLongString(
-                                    i18n.resolvedLanguage,
-                                    otherHighligtedEvent.time_from,
-                                  )}
-                                </Typography>
-                                <Typography gutterBottom variant="body1" mb={0}>
-                                  {timeToString(
-                                    i18n.resolvedLanguage,
-                                    otherHighligtedEvent.time_from,
-                                  )}
-                                  {" ➔ "}
-                                  {timeToString(
-                                    i18n.resolvedLanguage,
-                                    otherHighligtedEvent.time_to,
-                                  )}
-                                </Typography>
+                                {eventDescription && (
+                                  <Typography
+                                    gutterBottom
+                                    variant="body2"
+                                    sx={{ color: "text.secondary" }}
+                                    mb={0}
+                                    lineHeight={1.2}
+                                  >
+                                    {getExcerpt(eventDescription)}
+                                  </Typography>
+                                )}
                               </CardContent>
                             </CardActionArea>
                           </Card>
