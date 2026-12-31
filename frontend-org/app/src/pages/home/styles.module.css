@@ -170,6 +170,7 @@
   align-items: center !important;
   justify-content: center !important;
   align-self: stretch !important;
+  flex-direction: column;
   min-height: calc(16 * var(--mui-spacing));
   min-width: calc(16 * var(--mui-spacing));
 
@@ -192,6 +193,12 @@
     width: 100%;
     height: 100%;
   }
+}
+
+.postsEventTitleIcon {
+  display: inline-block;
+  height: fit-content;
+  line-height: 1;
 }
 
 .postCardContent {

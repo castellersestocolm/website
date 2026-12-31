@@ -61,3 +61,21 @@ export function dateToLongString(language: string, date: Date) {
     }),
   );
 }
+
+export function dateToMonthString(language: string, date: Date) {
+  const monthString = capitalizeFirstLetter(
+    new Date(date).toLocaleDateString(language, {
+      month: "short",
+    }),
+  );
+
+  return monthString.substring(0, monthString.length - 1);
+}
+
+export function dateToDayString(language: string, date: Date) {
+  return capitalizeFirstLetter(
+    new Date(date).toLocaleDateString(language, {
+      day: "numeric",
+    }),
+  );
+}

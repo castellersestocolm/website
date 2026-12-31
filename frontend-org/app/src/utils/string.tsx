@@ -23,3 +23,13 @@ export function listToCommaSeparatedString(val: string[], t: any) {
 
   return "";
 }
+
+export function getExcerpt(text: string) {
+  const textTrimmed = text.substring(0, 150);
+
+  if (textTrimmed.length < text.length) {
+    return textTrimmed + "...";
+  }
+
+  return textTrimmed;
+}
