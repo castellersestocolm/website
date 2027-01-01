@@ -18,10 +18,9 @@ export default function PageBase({
   // const { user } = useAppContext();
 
   // TODO: Prompt to finish registration
-  const hasFinishedRegistration = finishedRegistration; // && !isRegistrationFinished(user);
-  const isLoading = hasFinishedRegistration && loading;
+  // const hasFinishedRegistration = finishedRegistration && !isRegistrationFinished(user);
 
-  const pageContent = isLoading ? (
+  const pageContent = loading ? (
     <LoaderClip />
   ) : (
     <>
@@ -65,7 +64,7 @@ export default function PageBase({
 
   return (
     <>
-      {isLoading || heightFull ? (
+      {loading || heightFull ? (
         <Box
           className={styles.pageLoader}
           sx={{

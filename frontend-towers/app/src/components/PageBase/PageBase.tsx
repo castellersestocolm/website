@@ -25,9 +25,8 @@ export default function PageBase({
 
   const hasFinishedRegistration =
     finishedRegistration && !isRegistrationFinished(user);
-  const isLoading = hasFinishedRegistration && loading;
 
-  const pageContent = isLoading ? (
+  const pageContent = loading ? (
     <LoaderClip />
   ) : (
     <>
@@ -94,7 +93,7 @@ export default function PageBase({
 
   return (
     <>
-      {isLoading || heightFull ? (
+      {loading || heightFull ? (
         <Box
           className={styles.pageLoader}
           sx={{

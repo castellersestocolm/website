@@ -7,6 +7,9 @@ import {
   ListItemText,
   CardContent,
   Stack,
+  Button,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -40,6 +43,9 @@ function CalendarEventPage() {
   const [membership, setMembership] = React.useState(undefined);
 
   const { user } = useAppContext();
+
+  const theme = useTheme();
+  const eventMatchesSm = useMediaQuery(theme.breakpoints.up("sm"));
 
   React.useEffect(() => {
     if (token) {
@@ -187,7 +193,7 @@ function CalendarEventPage() {
           className={styles.pressContainerBox}
         >
           {hasContentDescription && (
-            <Stack spacing={2} direction="column">
+            <Stack spacing={3} direction="column">
               <Typography
                 variant="body1"
                 component="div"
@@ -241,20 +247,22 @@ function CalendarEventPage() {
               )}
               {event.links && event.links.length > 0 && (
                 <Box>
-                  <Stack direction="column" spacing={1} justifyContent="center">
+                  <Stack
+                    direction={eventMatchesSm ? "row" : "column"}
+                    spacing={eventMatchesSm ? 2 : 2}
+                    justifyContent="center"
+                  >
                     {event.links.map((eventLink: any) => {
                       return (
-                        <Link
+                        <Button
+                          variant="contained"
+                          type="submit"
+                          disableElevation
                           href={eventLink.external_url}
-                          color="secondary"
-                          underline="none"
-                          className={styles.link}
                         >
-                          <Typography variant="body1" component="span">
-                            {eventLink.title}
-                          </Typography>
+                          {eventLink.title}
                           <IconEast className={styles.iconEast} />
-                        </Link>
+                        </Button>
                       );
                     })}
                   </Stack>
@@ -438,7 +446,7 @@ function CalendarEventPage() {
       title={event.title}
       description={eventSubtitle}
       content={content}
-      loading={!event}
+      loading={!event || !hasContent}
       hero={event.picture && BACKEND_BASE_URL + event.picture.medium}
       eventTheme={event.theme}
     />
