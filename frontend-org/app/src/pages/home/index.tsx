@@ -431,110 +431,120 @@ function HomePage() {
                 <Grid container spacing={4} justifyContent="center">
                   {otherHighlightedEvents &&
                     otherHighlightedEvents.length > 0 &&
-                    otherHighlightedEvents.map((otherHighligtedEvent: any) => {
-                      const eventDescription = otherHighligtedEvent.description
-                        ? otherHighligtedEvent.description
-                        : otherHighligtedEvent.series
-                          ? otherHighligtedEvent.series.description
-                          : undefined;
-                      return (
-                        <Grid
-                          size={{ xs: 12, md: 6 }}
-                          key={otherHighligtedEvent.id}
-                        >
-                          <Card
-                            className={styles.postCard}
-                            elevation={0}
-                            onClick={() =>
-                              handleEventClick(
-                                otherHighligtedEvent.time_from.slice(0, 4),
-                                otherHighligtedEvent.time_from.slice(5, 7),
-                                otherHighligtedEvent.time_from.slice(8, 10),
-                                otherHighligtedEvent.code,
-                                otherHighligtedEvent.module,
-                                otherHighligtedEvent.series &&
-                                  otherHighligtedEvent.series.code,
-                              )
-                            }
+                    otherHighlightedEvents.map(
+                      (otherHighligtedEvent: any, ix: number) => {
+                        const eventDescription =
+                          otherHighligtedEvent.description
+                            ? otherHighligtedEvent.description
+                            : otherHighligtedEvent.series
+                              ? otherHighligtedEvent.series.description
+                              : undefined;
+                        return (
+                          <Grid
+                            size={{
+                              xs: 12,
+                              md:
+                                otherHighlightedEvents.length % 2 !== 0 &&
+                                ix >= otherHighlightedEvents.length - 1
+                                  ? 12
+                                  : 6,
+                            }}
+                            key={otherHighligtedEvent.id}
                           >
-                            <CardActionArea
-                              className={styles.postEventCardArea}
+                            <Card
+                              className={styles.postCard}
+                              elevation={0}
+                              onClick={() =>
+                                handleEventClick(
+                                  otherHighligtedEvent.time_from.slice(0, 4),
+                                  otherHighligtedEvent.time_from.slice(5, 7),
+                                  otherHighligtedEvent.time_from.slice(8, 10),
+                                  otherHighligtedEvent.code,
+                                  otherHighligtedEvent.module,
+                                  otherHighligtedEvent.series &&
+                                    otherHighligtedEvent.series.code,
+                                )
+                              }
                             >
-                              <Box
-                                sx={{
-                                  backgroundColor:
-                                    otherHighligtedEvent.theme &&
-                                    otherHighligtedEvent.theme.colour_primary
-                                      ? getColour(
-                                          theme,
-                                          otherHighligtedEvent.theme
-                                            .colour_primary,
-                                        )
-                                      : theme.palette.secondary.main,
-                                  color:
-                                    otherHighligtedEvent.theme &&
-                                    otherHighligtedEvent.theme.colour_icon
-                                      ? getColour(
-                                          theme,
-                                          otherHighligtedEvent.theme
-                                            .colour_icon,
-                                        )
-                                      : theme.palette.secondary.contrastText,
-                                }}
-                                className={styles.postEventThemeCard}
+                              <CardActionArea
+                                className={styles.postEventCardArea}
                               >
-                                <Typography
-                                  gutterBottom
-                                  variant="h3"
-                                  fontWeight={700}
-                                  mb={0}
+                                <Box
+                                  sx={{
+                                    backgroundColor:
+                                      otherHighligtedEvent.theme &&
+                                      otherHighligtedEvent.theme.colour_primary
+                                        ? getColour(
+                                            theme,
+                                            otherHighligtedEvent.theme
+                                              .colour_primary,
+                                          )
+                                        : theme.palette.secondary.main,
+                                    color:
+                                      otherHighligtedEvent.theme &&
+                                      otherHighligtedEvent.theme.colour_icon
+                                        ? getColour(
+                                            theme,
+                                            otherHighligtedEvent.theme
+                                              .colour_icon,
+                                          )
+                                        : theme.palette.secondary.contrastText,
+                                  }}
+                                  className={styles.postEventThemeCard}
                                 >
-                                  {dateToDayString(
-                                    i18n.resolvedLanguage,
-                                    otherHighligtedEvent.time_from,
-                                  )}
-                                </Typography>
-                                <Typography
-                                  gutterBottom
-                                  variant="h5"
-                                  fontWeight={700}
-                                  mb={0}
-                                >
-                                  {dateToMonthString(
-                                    i18n.resolvedLanguage,
-                                    otherHighligtedEvent.time_from,
-                                  )}
-                                </Typography>
-                              </Box>
-                              <CardContent
-                                className={styles.postCardThemeContent}
-                              >
-                                <Typography
-                                  gutterBottom
-                                  variant="h5"
-                                  fontWeight={700}
-                                  mb={1}
-                                  lineHeight={1.2}
-                                >
-                                  {otherHighligtedEvent.title}
-                                </Typography>
-                                {eventDescription && (
                                   <Typography
                                     gutterBottom
-                                    variant="body2"
-                                    sx={{ color: "text.secondary" }}
+                                    variant="h3"
+                                    fontWeight={700}
+                                    mb={0}
+                                  >
+                                    {dateToDayString(
+                                      i18n.resolvedLanguage,
+                                      otherHighligtedEvent.time_from,
+                                    )}
+                                  </Typography>
+                                  <Typography
+                                    gutterBottom
+                                    variant="h5"
+                                    fontWeight={700}
+                                    mb={0}
+                                  >
+                                    {dateToMonthString(
+                                      i18n.resolvedLanguage,
+                                      otherHighligtedEvent.time_from,
+                                    )}
+                                  </Typography>
+                                </Box>
+                                <CardContent
+                                  className={styles.postCardThemeContent}
+                                >
+                                  <Typography
+                                    gutterBottom
+                                    variant="h5"
+                                    fontWeight={700}
                                     mb={0}
                                     lineHeight={1.2}
                                   >
-                                    {getExcerpt(eventDescription)}
+                                    {otherHighligtedEvent.title}
                                   </Typography>
-                                )}
-                              </CardContent>
-                            </CardActionArea>
-                          </Card>
-                        </Grid>
-                      );
-                    })}
+                                  {eventDescription && (
+                                    <Typography
+                                      gutterBottom
+                                      variant="body2"
+                                      sx={{ color: "text.secondary" }}
+                                      mb={0}
+                                      lineHeight={1.2}
+                                    >
+                                      {getExcerpt(eventDescription)}
+                                    </Typography>
+                                  )}
+                                </CardContent>
+                              </CardActionArea>
+                            </Card>
+                          </Grid>
+                        );
+                      },
+                    )}
                 </Grid>
               </>
             )}
